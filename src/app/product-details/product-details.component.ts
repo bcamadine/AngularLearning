@@ -1,9 +1,10 @@
 import { Component,input,signal,WritableSignal } from '@angular/core';
 import { IProduct } from '../product.model';
 import { CurrencyPipe } from '@angular/common';
+import { NgClass } from '@angular/common';
 
 @Component({
-  imports: [CurrencyPipe],
+  imports: [CurrencyPipe, NgClass],
   selector: 'bot-product-details',
   styleUrl: './product-details.component.css',
   templateUrl: './product-details.component.html',
