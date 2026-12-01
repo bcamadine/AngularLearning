@@ -10,12 +10,11 @@
     </div>
 
     <div class="price">
+        <p [class.strikethrough]="product().discount > 0">{{product().price | currency}}</p>
         @if(product().discount > 0){
-        <p>{{product().price *(1-product().discount) | currency}} (discount)</p>
+        <p>{{product().price *(1-product().discount) | currency}}</p>
         }
-        @else {
-         <p>{{product().price | currency}}</p>
-        }
+             
         <button class="cta" (click)="addToCart(product(),$event)">Buy</button>
     </div>
 
