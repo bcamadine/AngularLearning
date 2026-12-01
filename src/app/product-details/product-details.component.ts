@@ -23,4 +23,8 @@ export class ProductDetailsComponent {
     product.name += '(Added to Cart)'
     console.log(event);
   }
+  getPriceClasses() {
+    return {strikethrough: this.product().discount > 0}
+  }
+
 }
