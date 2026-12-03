@@ -1,7 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject,Signal } from '@angular/core';
 import { IProduct } from '../product.model';
 import { CartItemComponent } from '../cart-item/cart-item.component';
-import allProucts from '../products.json';
+import { CartService } from '../cart.service';
 
 @Component({
   imports: [CartItemComponent],
@@ -9,6 +9,8 @@ import allProucts from '../products.json';
   styleUrl: './cart.component.css',
   templateUrl: './cart.component.html',
 })
+
 export class CartComponent {
-  cartItems : IProduct[] = [allProucts[2],allProucts[4]];
+  private cartService = inject(CartService)
+  cartItems : Signal<IProduct[]> = this.cartService.cart;
 }
