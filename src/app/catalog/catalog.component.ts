@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { ProductDetailsComponent } from '../product-details/product-details.component';
-import allProducts from '../products.json'
 import {IProduct} from '../product.model';
+import { ProductsService } from '../products.service';
+
 @Component({
   imports: [ProductDetailsComponent],
   selector: 'bot-catalog',
@@ -9,5 +10,6 @@ import {IProduct} from '../product.model';
   templateUrl: './catalog.component.html',
 })
 export class CatalogComponent {
-  products : IProduct[] = allProducts;
+  private productService = inject(ProductsService)
+  products : IProduct[] = this.productService.getProducts();
 }
